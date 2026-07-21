@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国城市旅行抽签</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container" id="app">
+  <header class="header">
+    <h1 class="header__title">中国城市旅行抽签</h1>
+    <p class="header__subtitle">随机抽取下一个旅行目的地</p>
+  </header>
+
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn tab-btn--active" data-tab="lottery">抽签</button>
+    <button class="tab-btn" data-tab="map">旅行地图</button>
+  </nav>
+
+  <!-- Tab: Lottery -->
+  <div class="tab-content tab-content--active" id="tabLottery">
+    <main class="lottery">
+      <div class="lottery__wheel" id="wheel">
+        <div class="lottery__frame">
+          <div class="lottery__city-name" id="cityDisplay"></div>
+          <div class="lottery__province" id="provinceDisplay">点击下方按钮开始抽签</div>
+        </div>
+      </div>
+      <div class="lottery__hint" id="hint"></div>
+      <div class="lottery__pool-info" id="poolInfo"></div>
+      <button class="lottery__btn" id="actionBtn">开始抽签</button>
+    </main>
+
+    <!-- Result Card -->
+    <section class="result" id="resultCard" hidden>
+      <div class="result__header">
+        <span class="result__emoji" id="resultEmoji"></span>
+        <h2 class="result__city" id="resultCity"></h2>
+        <span class="result__province" id="resultProvince"></span>
+      </div>
+      <div class="result__body">
+        <div id="resultContent">
+          <img class="result__image" id="resultImage" alt="" hidden>
+          <div class="result__summary" id="resultSummary"></div>
+        </div>
+        <button class="lottery__btn lottery__btn--secondary" id="retryBtn">再抽一次</button>
+      </div>
+    </section>
+
+    <!-- City Wall -->
+    <section class="city-wall" id="cityWall">
+      <div class="city-wall__title">
+        <span>候选城市 <span id="cityCount">0</span> 座</span>
+        <span id="visitedCountInLottery" style="font-size:0.8rem;color:var(--jade);margin-left:4px;"></span>
+      </div>
+      <div class="region-filters" id="regionFilters"></div>
+      <div class="city-wall__regions" id="cityRegions"></div>
+    </section>
+  </div>
+
+  <!-- Tab: Travel Map -->
+  <div class="tab-content" id="tabMap">
+    <div class="map-view">
+      <div class="map-stats">
+        <div class="map-stat"><div class="map-stat__num" id="statTotal">0</div><div class="map-stat__label">总城市</div></div>
+        <div class="map-stat map-stat--visited"><div class="map-stat__num" id="statVisited">0</div><div class="map-stat__label">已去过</div></div>
+        <div class="map-stat map-stat--remain"><div class="map-stat__num" id="statRemain">0</div><div class="map-stat__label">待探索</div></div>
+      </div>
+      <div class="map-progress">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-sub);">
+          <span>探索进度</span><span id="progressPercent">0%</span>
+        </div>
+        <div class="map-progress__bar"><div class="map-progress__fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div id="provinceGridView" style="margin-bottom:16px;"></div>
+      <div id="provincePanel" style="display:none;position:fixed;z-index:999;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.15);border:1px solid var(--border);overflow:hidden;min-width:200px;max-width:300px;">
+        <div style="background:linear-gradient(135deg,var(--red),var(--dark-red));color:#fff;padding:8px 12px;display:flex;align-items:center;gap:6px;">
+          <strong id="panelProvinceName" style="font-size:0.9rem;letter-spacing:1px;"></strong>
+          <span style="margin-left:auto;font-size:0.75rem;opacity:0.85;"><span id="panelVisited">0</span>/<span id="panelTotal">0</span></span>
+          <button onclick="closeProvincePanel()" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;padding:0 4px;">&times;</button>
+        </div>
+        <div id="panelCityList" style="padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px;max-height:160px;overflow-y:auto;"></div>
+      </div>
+      <button class="lottery__btn lottery__btn--secondary" id="resetMapBtn" style="margin-top:4px;font-size:0.85rem;padding:8px 20px;">清除所有标记</button>
+    </div>
+  </div>
+</div>
+
+<div class="confetti-container" id="confettiBox" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
